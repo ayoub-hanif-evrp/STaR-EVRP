@@ -8,8 +8,12 @@
 | Archival commit | `1ad987a328679263e5d8ba40330ffe1a11409db1` |
 | Frozen optimizer tag | `star-phase3-freeze-v1` |
 | Frozen optimizer commit | `c657aa69d55178c85b4759475933b36d1bcc2181` |
-| Prompt 10 evidence tag (local) | `star-prompt10-evidence-v1` |
+| Prompt 10 evidence tag | `star-prompt10-evidence-v1` |
 | Prompt 10 evidence commit | `b7705f1175316ad5b6b2dca41da73c729f19f7cd` |
+| Pre-Prompt-10 publication commit | `3d2062f0b013d667a2a48f9c1a193360c537da5d` |
+| Prompt 12 layout commit | `6e95826924772c6664fbf902c6a954518710e3c4` |
+
+Remote availability was verified with `git ls-remote --tags origin` during Prompt 13. Do not rewrite or delete these tags.
 
 Recover the full Phase 1–8 tree (including historical `results/phase*` folders) in a separate worktree:
 
@@ -31,31 +35,36 @@ git worktree add --detach ../STaR-EVRP-prompt10-evidence star-prompt10-evidence-
 # Verify: results/prompt10/manifest.json and results/prompt10/checksums.sha256
 ```
 
-The Prompt 10 tag is a **local** immutable pointer unless/until pushed. Do not claim remote availability without `git ls-remote --tags origin`.
+Recover the Prompt 09 multi-format conference package / Prompt 11–12 layouts from the commits above (or from `main` history around those SHAs).
 
-## Active package rebuild (no phase folders required)
+## Active final results (Prompt 13)
 
-Publication inputs live in `results/conference/data/inputs/` (extracted once from the archive before consolidation). Rebuild exhibits:
+Active checkout `results/` contains only:
+
+- `results/paper_results/` — four PNG + three Markdown tables
+- `results/supplementary_results/` — four PNG + six Markdown tables
+
+Numerical builder inputs: `reproducibility/evidence/conference_inputs/` and `reproducibility/evidence/prompt10_tables/`.
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'
+python -B scripts/build_final_results.py --check-inventory
+python -B -m pytest tests/test_final_results.py tests/test_conference_exhibits.py -q
+```
+
+Captions and caveats: [RESULTS_GUIDE.md](RESULTS_GUIDE.md). Archival method disclosures: [ARCHIVAL_EVIDENCE.md](ARCHIVAL_EVIDENCE.md).
+
+## Historical package rebuilds (archive worktrees only)
+
+On a worktree that still contains `results/conference/` and `results/prompt10/`:
+
+```powershell
 python -B scripts/build_conference_exhibits.py build --output results/conference
-python -B scripts/build_conference_exhibits.py package --scratch results/conference_p9_work/zip_check
-python -B -m pytest tests/test_conference_exhibits.py -q
-```
-
-To re-extract inputs, check out the archival worktree (phase folders present) and run `python -B scripts/extract_publication_inputs.py`.
-
-## Curated supplementary package (Prompt 11)
-
-Figures S1–S4 and tables under `results/supplementary/` rebuild from `results/prompt10/` and conference snapshot inputs only:
-
-```powershell
-$env:OPENBLAS_NUM_THREADS='1'; $env:OMP_NUM_THREADS='1'; $env:MKL_NUM_THREADS='1'
 python -B scripts/build_supplementary_exhibits.py build --output results/supplementary
+python -B scripts/build_presentation_figures.py  # if present at that revision
 ```
 
-This command does not modify `results/conference/`. Full raw Prompt 10 checkpoints remain under `results/prompt10/` and the archival tag.
+These commands must not be used to repopulate obsolete folders in the Prompt 13 active checkout.
 
 ## Historical reports at the archive revision
 

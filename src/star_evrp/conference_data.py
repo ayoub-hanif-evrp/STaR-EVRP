@@ -31,6 +31,7 @@ ARCHIVE_TAG = "star-research-archive-v1"
 ARCHIVE_COMMIT = "1ad987a328679263e5d8ba40330ffe1a11409db1"
 PRIMARY = (0.012420292977165015, 0.008630955453232267, 0.016503459913289817)
 INPUTS = Path("results/conference/data/inputs")
+EVIDENCE_INPUTS = Path("reproducibility/evidence/conference_inputs")
 REQUIRED_INPUTS = (
     "ablation_summary.csv",
     "all120_descriptive.json",
@@ -66,14 +67,20 @@ def inputs_dir(root: Path, out: Path | None = None) -> Path:
     candidates = []
     if out is not None:
         candidates.append(out / "data" / "inputs")
-    candidates.extend((root / INPUTS, root / "results" / "conference" / "data" / "inputs"))
+    candidates.extend((
+        root / EVIDENCE_INPUTS,
+        root / INPUTS,
+        root / "results" / "conference" / "data" / "inputs",
+        root / "results" / "paper_results" / "data" / "inputs",
+    ))
     for path in candidates:
         if (path / "snapshot_manifest.json").is_file():
             return path
     raise FileNotFoundError(
-        "Missing publication inputs under results/conference/data/inputs/. "
-        "Restore from tag star-research-archive-v1 and run "
-        "scripts/extract_publication_inputs.py."
+        "Missing publication inputs under reproducibility/evidence/conference_inputs/ "
+        "(or legacy results/conference/data/inputs/). "
+        "Restore from tag star-research-archive-v1 / star-prompt10-evidence-v1 "
+        "or copy the snapshot inputs into reproducibility/evidence/conference_inputs/."
     )
 
 

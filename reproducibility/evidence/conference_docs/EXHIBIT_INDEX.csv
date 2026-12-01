@@ -1,0 +1,8 @@
+id,kind,path,formats,cohort,notes,panels
+Fig01_spatial_charging_repair,figure,figures/Fig01_spatial_charging_repair.pdf,"PDF, SVG, PNG; JSON sidecar",Selected holdout route C1_10_3/A/106,FIGURE_CAPTIONS.md,2
+Fig02_comparative_reliability,figure,figures/Fig02_comparative_reliability.pdf,"PDF, SVG, PNG; JSON sidecar","2,321 holdout routes / 48 parents",FIGURE_CAPTIONS.md,2
+Fig03_charging_complexity,figure,figures/Fig03_charging_complexity.pdf,"PDF, SVG, PNG; JSON sidecar","2,321 holdout routes by original CON visits",FIGURE_CAPTIONS.md,2
+Fig04_progressive_evaluation,figure,figures/Fig04_progressive_evaluation.pdf,"PDF, SVG, PNG; JSON sidecar","2,321 holdout routes (STaR vs STaR−NPP)",FIGURE_CAPTIONS.md,1
+Tab01_experimental_configuration,table,tables/Tab01_experimental_configuration.tex,"TeX, CSV, Markdown",Full benchmark design,TABLE_NOTES.md,NA
+Tab02_method_comparison,table,tables/Tab02_method_comparison.tex,"TeX, CSV, Markdown","2,321 holdout routes",TABLE_NOTES.md,NA
+Tab03_component_ablation,table,tables/Tab03_component_ablation.tex,"TeX, CSV, Markdown","2,321 holdout routes",TABLE_NOTES.md,NA

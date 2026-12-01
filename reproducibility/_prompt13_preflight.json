@@ -1,0 +1,25 @@
+{
+  "head": "6e95826",
+  "files": [
+    {
+      "path": "results/conference/data/inputs/method_summary.csv",
+      "sha256": "990822f624821ce4f709134ec4fe37967f3fde145668f893e106dc49303f9a90",
+      "n": 508
+    },
+    {
+      "path": "results/conference/data/inputs/paired_effects_holdout.csv",
+      "sha256": "abdb51bcb8b6a019d986e869ae3913ea970464391d1187071a3a3160acebaff3",
+      "n": 656
+    },
+    {
+      "path": "results/conference/figures/Fig01_spatial_charging_repair.png",
+      "sha256": "50b6b06bcffff749a6ca08c4ead878ad60ac23cb2bc0cc690da116ff91de7aa2",
+      "n": 171195
+    },
+    {
+      "path": "results/prompt10/tables/e4_summary.csv",
+      "sha256": "dde6b338e5911c055c3196c526e02f38f7087d7054f4bd41419a521d130c999b",
+      "n": 8969
+    }
+  ]
+}

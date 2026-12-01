@@ -1,9 +1,0 @@
-
-# Execution notes
-
-- The local research tag supplied the detached archive without a network fetch. Its tree stayed unchanged. The strict archival checker found that Windows converted line endings in the benchmark README and deposited solver source. Their normalized bytes, Git blobs and freeze hashes agreed. The archival audit then checked every original Phase 3 result or plan bundle and the Phase 5 release manifest. Exact bytes were used for benchmark inputs.
-- The first development smoke encountered an original C1 case without charging exposure. The smoke fixture selector moved to the first eligible case using archived baseline coverage before any new holdout outcome. The original receipt and five completed draft smoke cases remain in the logs. All six families passed the final smoke at all three targets.
-- The restricted Windows process blocked multiprocessing pipes and isolated pytest fixtures. Six-worker computational stages and the full pytest suite ran successfully with approved normal Windows permissions. Both the failed sandbox logs and passing final logs are retained.
-- The primary MIN and PROD holdout runs used the same six-worker execution. The independent serial timing panel ran after the parallel matrix. Its component clocks include analytical aggregation, while the historical clock instrumentation ended immediately after computing the marginal vector. Replay validation and offline candidate scoring were kept outside the search counters and timer.
-- The first package attempt encountered a UTF-8 BOM in the PowerShell hardware receipt. The equivalent JSON was normalized to UTF-8 and packaging was retried. This changed only metadata encoding.
-- The tested filtered E2 dry run resolved all 96 sealed upstream cases. The unfiltered production matrix and registered implementation were left intact.

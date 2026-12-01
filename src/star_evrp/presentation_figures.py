@@ -147,8 +147,17 @@ def export(fig, out: Path, stem: str, meta: dict, dpi: int = 180) -> dict:
 
 
 def load_sources(root: Path) -> dict:
-    conf = root / "results" / "conference" / "data" / "inputs"
-    p10 = root / "results" / "prompt10" / "tables"
+    evidence = root / "reproducibility" / "evidence"
+    conf_candidates = (
+        evidence / "conference_inputs",
+        root / "results" / "conference" / "data" / "inputs",
+    )
+    p10_candidates = (
+        evidence / "prompt10_tables",
+        root / "results" / "prompt10" / "tables",
+    )
+    conf = next((p for p in conf_candidates if p.is_dir()), conf_candidates[0])
+    p10 = next((p for p in p10_candidates if p.is_dir()), p10_candidates[0])
     method = read_csv(conf / "method_summary.csv")
     e2 = read_csv(p10 / "e2_summary.csv")
     e3 = read_csv(p10 / "e3_summary.csv")
