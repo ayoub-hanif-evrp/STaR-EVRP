@@ -1,0 +1,31 @@
+python : Traceback (most recent call last):
+Au caractère Ligne:2 : 1
++ python -B scripts/run_prompt10_experiments.py e1dev *> results/prompt ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\AYOUB\OneDrive - EMSI\Bureau\PHD_WORK\STaR-EVRP\scripts\run_prompt10_experiments.py", line 40, in 
+<module>
+    main()
+  File "C:\Users\AYOUB\OneDrive - EMSI\Bureau\PHD_WORK\STaR-EVRP\scripts\run_prompt10_experiments.py", line 34, in main
+    result = execute(root,archive,out,args.stage,methods=args.method,profiles=args.profile,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AYOUB\OneDrive - EMSI\Bureau\PHD_WORK\STaR-EVRP\src\star_evrp\prompt10_runner.py", line 439, in 
+execute
+    with ProcessPoolExecutor(max_workers=n_workers) as pool:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AYOUB\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\process.py", line 740, in 
+__init__
+    self._executor_manager_thread_wakeup = _ThreadWakeup()
+                                           ^^^^^^^^^^^^^^^
+  File "C:\Users\AYOUB\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\process.py", line 72, in __init__
+    self._reader, self._writer = mp.Pipe(duplex=False)
+                                 ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\AYOUB\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\context.py", line 63, in Pipe
+    return Pipe(duplex)
+           ^^^^^^^^^^^^
+  File "C:\Users\AYOUB\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 575, in Pipe
+    h2 = _winapi.CreateFile(
+         ^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acc�s refus�

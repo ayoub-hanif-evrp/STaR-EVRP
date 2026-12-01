@@ -2,14 +2,14 @@
 """Numerical and behavioral checks for the optional competitive product screen."""
 
 from itertools import product
-from math import exp, log, nextafter
+from math import log, nextafter
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 from scipy.special import ndtr
 
-from star_evrp.budget import BudgetConfig
+from star_evrp.budget import BudgetConfig, BudgetTracker
 from star_evrp.competitive_search import Neighborhood, _score, optimize
 from star_evrp.deterministic_simulator import SimulatorConfig, simulate_route_fixed
 from star_evrp.prompt10_screening import SCREEN_MARGIN, independent_product_upper
@@ -165,7 +165,7 @@ def test_prefix_and_full_nonbinding(samples):
         assert a.budget["deterministic_checks"]==a.budget["candidates_evaluated"]<=45
 
 
-@pytest.mark.parametrize("target,k,successes",product((.90,.95,.99),(32,128),(0,31,666,1024)))
+@pytest.mark.parametrize("target,k,successes",tuple(product((.90,.95,.99),(32,128),(0,31,666,1024))))
 def test_prefix_optimism_success_and_completion(target,k,successes):
     n=1024
     zero=107.3
@@ -197,7 +197,6 @@ def test_duplicate_and_generation_budget(monkeypatch):
 def test_deterministic_rejection_and_no_work_for_external_evaluation():
     instance,cfg,route=fixture()
     work=BudgetConfig(wall_seconds=30,max_candidate_evals=3,max_scenario_evals=512)
-    from star_evrp.budget import BudgetTracker
     tracker=BudgetTracker(work)
     evaluator=RouteEvaluator(instance,cfg,22,"opt",tracker)
     invalid=Route(route_id=9,stops=[RouteStop(0),RouteStop(1001,energy_charged=1000),RouteStop(1),RouteStop(2),RouteStop(0)])
@@ -209,3 +208,14 @@ def test_deterministic_rejection_and_no_work_for_external_evaluation():
     offline=RouteEvaluator(instance,cfg,23,"holdout")
     assert offline.evaluate_stochastic(route,1000).scenarios==1000
     assert tracker.scenarios_evaluated==512
+
+
+def test_wall_guard_returns_incumbent_without_admitting_late_proposal(monkeypatch):
+    instance,cfg,route=fixture()
+    monkeypatch.setattr(BudgetTracker,"elapsed",
+                        lambda tracker: tracker.config.wall_seconds if tracker.generated else 0.)
+    budget=BudgetConfig(wall_seconds=5,max_candidate_evals=5,max_scenario_evals=4096)
+    result=optimize(instance,cfg,route,"STaR",budget,seed=1,samples=512)
+    assert result.route==route and result.termination=="wall"
+    assert result.budget["generated"]==result.budget["candidates_evaluated"]==1
+    assert result.budget["scenarios_evaluated"]==512

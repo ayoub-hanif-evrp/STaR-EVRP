@@ -25,6 +25,7 @@
 /prompts/PROMPT_08_CONFERENCE_EXHIBITS_REFINEMENT_AND_CLEANUP.md -text
 /configs/prompt10.yaml -text
 /docs/PROMPT10_*.md -text
+/docs/SAFE_SCREENING_MATHEMATICS.md -text
 /prompts/PROMPT_10_STaR_EVRP_CODE_AND_EXPERIMENTS.md -text
 /results/prompt10/** -text
 /scripts/*prompt10*.py -text

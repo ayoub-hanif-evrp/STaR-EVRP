@@ -1,0 +1,26 @@
+
+# Run these commands from the experimental checkout in PowerShell.
+$archive = Join-Path ([IO.Path]::GetTempPath()) 'star_evrp_prompt10_archive_1ad987a'
+git worktree add --detach $archive star-research-archive-v1
+python -m pip install -e . --no-build-isolation --no-deps
+
+$env:OPENBLAS_NUM_THREADS='1'
+$env:OMP_NUM_THREADS='1'
+$env:MKL_NUM_THREADS='1'
+$env:NUMEXPR_NUM_THREADS='1'
+python -B -m pytest -p no:cacheprovider -q
+python -B -m pytest -p no:cacheprovider -q tests/test_prompt10_screening.py tests/test_conference_exhibits.py
+
+# The original matrix used results/prompt10. Keep it intact for a rerun.
+$rerun = 'results/prompt10_rerun'
+New-Item -ItemType Directory -Path "$rerun/checks"
+Copy-Item results/prompt10/checks/preflight.json "$rerun/checks/preflight.json"
+foreach ($stage in @('smoke','e1dev','register','e1','e2','e3','sample','e4','e5')) {
+    python -B scripts/run_prompt10_experiments.py $stage --archive $archive --output $rerun
+    if ($LASTEXITCODE -ne 0) { throw "Incomplete stage $stage" }
+}
+
+# Two verified derived builds from the saved production evidence.
+python -B scripts/analyze_prompt10.py --archive $archive
+python -B scripts/analyze_prompt10.py --archive $archive --output results/prompt10_rebuild
+python -B scripts/verify_prompt10.py --archive $archive --rebuild results/prompt10_rebuild --package

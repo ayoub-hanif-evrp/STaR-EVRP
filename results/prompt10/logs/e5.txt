@@ -1,0 +1,25 @@
+e5 {'case': 'C1_10_1__A', 'rows': 0, 'resumed': False, 'routes': 101, 'exposed': 0, 'no_charge': 101}
+e5 {'case': 'C1_10_1__B', 'rows': 28, 'resumed': False, 'routes': 97, 'exposed': 2, 'no_charge': 95}
+e5 {'case': 'C1_10_10__A', 'rows': 42, 'resumed': False, 'routes': 102, 'exposed': 3, 'no_charge': 99}
+e5 {'case': 'C1_10_10__B', 'rows': 28, 'resumed': False, 'routes': 96, 'exposed': 2, 'no_charge': 94}
+e5 {'case': 'C2_10_1__A', 'rows': 126, 'resumed': False, 'routes': 37, 'exposed': 9, 'no_charge': 28}
+e5 {'case': 'C2_10_1__B', 'rows': 224, 'resumed': False, 'routes': 40, 'exposed': 16, 'no_charge': 24}
+e5 {'case': 'C2_10_10__A', 'rows': 252, 'resumed': False, 'routes': 38, 'exposed': 18, 'no_charge': 20}
+e5 {'case': 'C2_10_10__B', 'rows': 182, 'resumed': False, 'routes': 36, 'exposed': 13, 'no_charge': 23}
+e5 {'case': 'R1_10_1__A', 'rows': 560, 'resumed': False, 'routes': 138, 'exposed': 40, 'no_charge': 98}
+e5 {'case': 'R1_10_1__B', 'rows': 714, 'resumed': False, 'routes': 122, 'exposed': 51, 'no_charge': 71}
+e5 {'case': 'R1_10_10__A', 'rows': 686, 'resumed': False, 'routes': 125, 'exposed': 49, 'no_charge': 76}
+e5 {'case': 'R1_10_10__B', 'rows': 714, 'resumed': False, 'routes': 120, 'exposed': 51, 'no_charge': 69}
+e5 {'case': 'R2_10_1__A', 'rows': 532, 'resumed': False, 'routes': 40, 'exposed': 38, 'no_charge': 2}
+e5 {'case': 'R2_10_1__B', 'rows': 350, 'resumed': False, 'routes': 25, 'exposed': 25, 'no_charge': 0}
+e5 {'case': 'R2_10_10__A', 'rows': 392, 'resumed': False, 'routes': 28, 'exposed': 28, 'no_charge': 0}
+e5 {'case': 'R2_10_10__B', 'rows': 322, 'resumed': False, 'routes': 24, 'exposed': 23, 'no_charge': 1}
+e5 {'case': 'RC1_10_1__A', 'rows': 392, 'resumed': False, 'routes': 122, 'exposed': 28, 'no_charge': 94}
+e5 {'case': 'RC1_10_1__B', 'rows': 322, 'resumed': False, 'routes': 116, 'exposed': 23, 'no_charge': 93}
+e5 {'case': 'RC1_10_10__A', 'rows': 294, 'resumed': False, 'routes': 116, 'exposed': 21, 'no_charge': 95}
+e5 {'case': 'RC1_10_10__B', 'rows': 406, 'resumed': False, 'routes': 113, 'exposed': 29, 'no_charge': 84}
+e5 {'case': 'RC2_10_1__A', 'rows': 462, 'resumed': False, 'routes': 37, 'exposed': 33, 'no_charge': 4}
+e5 {'case': 'RC2_10_1__B', 'rows': 322, 'resumed': False, 'routes': 23, 'exposed': 23, 'no_charge': 0}
+e5 {'case': 'RC2_10_10__A', 'rows': 322, 'resumed': False, 'routes': 23, 'exposed': 23, 'no_charge': 0}
+e5 {'case': 'RC2_10_10__B', 'rows': 308, 'resumed': False, 'routes': 23, 'exposed': 22, 'no_charge': 1}
+e5 complete 7980
