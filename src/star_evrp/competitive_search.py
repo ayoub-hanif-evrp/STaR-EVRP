@@ -13,6 +13,7 @@ from star_evrp.budget import BudgetConfig, BudgetTracker
 from star_evrp.charge_plan import ChargePlan, clone_route_stops
 from star_evrp.deterministic_simulator import SimulatorConfig
 from star_evrp.geometry import leg_distance
+from star_evrp.prompt10_screening import SCREEN_MARGIN, independent_product_upper
 from star_evrp.route_evaluator import PlanEvaluation, RouteEvaluator
 from star_evrp.search_common import SearchCandidate
 from star_evrp.types import Instance, Route, RouteStop
@@ -30,6 +31,10 @@ class SearchResult:
     screen_rejections: int
     prefix_rejections: int
     target_time: float | None
+    termination: str = "unrecorded"
+    deterministic_rejections: int = 0
+    denied_draw_requests: int = 0
+    invalid_screen_bounds: int = 0
 
 
 class Neighborhood:
@@ -188,9 +193,15 @@ def _surrogate(entry: PlanEvaluation, method: str, target: float) -> tuple:
 def optimize(
     instance: Instance, config: SimulatorConfig, original: Route, method: str, budget: BudgetConfig,
     *, seed: int, samples: int, target: float = 0.95, nearby: int = 3,
+    screening: str = "min", independent_waits: bool | None = None, progressive: bool = True,
+    screen_observer=None,
 ) -> SearchResult:
     if method not in METHODS:
         raise ValueError(f"Unknown method {method}")
+    if screening not in ("min", "product", "off"):
+        raise ValueError(f"Unknown analytical screening mode: {screening}")
+    if screening == "product" and (independent_waits is not True or not 0 < target < 1):
+        raise ValueError("Product screening requires declared independent waits and a target in (0, 1)")
     tracker = BudgetTracker(budget)
     evaluator = RouteEvaluator(instance, config, seed, "opt", budget=tracker)
     current = original
@@ -200,16 +211,19 @@ def optimize(
     star = method.startswith("STaR")
     target_time = None
     rejected = prefix_rejected = 0
+    deterministic_rejections = denied_draws = invalid_bounds = 0
     history = []
     surrogate = method in ("B1", "B2")
 
     def score(route, entry):
+        nonlocal denied_draws
         if surrogate:
             started = perf_counter()
             result = _surrogate(entry, method, target)
             tracker.simulation_seconds += perf_counter() - started
             return result
         if not evaluator.extend(route, entry, samples):
+            denied_draws += int(samples - len(entry.success) > tracker.remaining_scenarios())
             return None
         return _score(route, float(entry.success.mean()), float(entry.completion.mean()), target)
 
@@ -219,7 +233,7 @@ def optimize(
     if best and not surrogate and best[1] == 1:
         target_time = tracker.elapsed()
     if method == "B0":
-        return SearchResult(current, best, tracker.to_dict(), history, 0, 0, target_time)
+        return SearchResult(current, best, tracker.to_dict(), history, 0, 0, target_time, "original_route")
     neighborhood = Neighborhood(instance, config, nearby)
     seen = {ChargePlan.from_route(instance, current)}
     generation_cap = 10 * budget.max_candidate_evals
@@ -246,19 +260,26 @@ def optimize(
                 continue
             seen.add(identity)
             entry = evaluator.prepare(candidate)
+            deterministic_rejections += int(entry is not None and not entry.trace.feasible)
             if entry is None or not entry.trace.feasible or tracker.wall_exceeded():
                 continue
-            if star and best[1] == 1:
+            if star and best[1] == 1 and screening != "off":
                 started = perf_counter()
                 bounds = entry.timing.marginal_bounds(entry.trace)
+                marginal = bounds.min(initial=1.0)
+                upper_bound = independent_product_upper(bounds) if screening == "product" else marginal
+                invalid_bounds += int(upper_bound is None)
                 tracker.screen_checks += 1
                 tracker.screening_seconds += perf_counter() - started
-                if bounds.min(initial=1.0) < target - 1e-12:
+                if upper_bound is not None and upper_bound < target - SCREEN_MARGIN:
                     rejected += 1
+                    if screen_observer is not None and marginal >= target - SCREEN_MARGIN:
+                        screen_observer(candidate, entry, tuple(bounds), float(marginal), upper_bound, best)
                     continue
-            if star and samples >= 128:
+            if star and progressive and samples >= 128:
                 prefix = samples // 4
                 if not evaluator.extend(candidate, entry, prefix):
+                    denied_draws += int(prefix - len(entry.success) > tracker.remaining_scenarios())
                     continue
                 upper = (int(entry.success.sum()) + samples - prefix) / samples
                 lower = (entry.completion.sum() + (samples - prefix) * entry.trace.end_clock) / samples
@@ -276,4 +297,18 @@ def optimize(
                 break
         if not improved:
             break
-    return SearchResult(current, best, tracker.to_dict(), history, rejected, prefix_rejected, target_time)
+    work = tracker.to_dict()
+    if work["elapsed_seconds"] >= budget.wall_seconds:
+        termination = "wall"
+    elif tracker.candidate_exceeded():
+        termination = "candidate_cap"
+    elif tracker.scenario_exceeded():
+        termination = "draw_cap"
+    elif tracker.generated >= generation_cap:
+        termination = "generation_cap"
+    elif denied_draws:
+        termination = "exhaustion_with_denied_draws"
+    else:
+        termination = "neighborhood_exhausted"
+    return SearchResult(current, best, work, history, rejected, prefix_rejected, target_time,
+                        termination, deterministic_rejections, denied_draws, invalid_bounds)

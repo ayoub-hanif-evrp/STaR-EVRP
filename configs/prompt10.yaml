@@ -1,0 +1,13 @@
+
+schema: 1
+workers: 6
+wait_law: independent_lognormal
+targets: [0.90, 0.95, 0.99]
+budget_profiles: [c24, c64, s8192, c64_seed2]
+sample_sizes: [128, 512, 1024]
+timing_repeats: 3
+timing_cohort: development
+timing_optional_holdout_wall_budget_seconds: 300
+audit_routes_per_development_case: 6
+audit_candidates_per_route: 4
+validation_scalar_checks: 5
