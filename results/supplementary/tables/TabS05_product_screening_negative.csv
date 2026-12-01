@@ -1,0 +1,2 @@
+comparison,mean_R_pct_MIN,mean_R_pct_PROD,wilson_attained_MIN,wilson_attained_PROD,mean_search_draws_MIN,mean_search_draws_PROD,draw_reduction_pct,mean_wall_ms_MIN,mean_wall_ms_PROD,note
+STaR-PROD vs STaR (MIN),97.31440327445067,97.31440327445067,2211,2211,13024.12408444636,13018.554071520895,0.0427668908046995,22.49836471288488,22.736348512208107,Holdout c64 0.95; identical plans and validation at nominal target

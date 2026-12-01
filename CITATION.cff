@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "STaR-EVRP"
+version: "prompt11-consolidation"
+# Software citation only; no paper DOI/ORCID/venue invented here.
+authors:
+  - family-names: Hanif
+    given-names: Ayoub
+  - family-names: Tabaa
+    given-names: Mohamed
+  - family-names: Bensag
+    given-names: Hassna
+  - family-names: Youssfi
+    given-names: Mohamed
+repository-code: "https://github.com/ayoub-hanif-evrp/STaR-EVRP"
+keywords:
+  - electric vehicle routing
+  - stochastic charging repair
+  - reliability optimization
+license: "License pending author approval; see docs/LICENSE_DECISION.md"
